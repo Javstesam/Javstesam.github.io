@@ -12,13 +12,7 @@
 <link rel="stylesheet" href="css/gestion.css">
 <link rel="stylesheet" href="css/analisis.css">
 <style>
-  /* ==========================================================================
-     MÓDULO DE AUTENTICACIÓN (GITHUB PAGES - JAVSTESAM.GITHUB.IO)
-     Estilos encapsulados para no interferir con gestion.css ni analisis.css
-     ========================================================================== */
-  body.auth-locked {
-    overflow: hidden !important;
-  }
+  body.auth-locked { overflow: hidden !important; }
   body.auth-locked .app,
   body.auth-locked .modal,
   body.auth-locked .toasts {
@@ -66,184 +60,75 @@
     from { opacity: 0; transform: translateY(14px) scale(0.98); }
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .auth-header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
+  .auth-header { text-align: center; margin-bottom: 24px; }
   .auth-badge {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 14px;
-    border-radius: 50%;
-    background: #0b3b2e;
-    border: 2.5px solid #d4af37;
-    display: grid;
-    place-items: center;
+    width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+    background: #0b3b2e; border: 2.5px solid #d4af37;
+    display: grid; place-items: center;
     box-shadow: 0 8px 20px rgba(11, 59, 46, 0.35);
   }
-  .auth-title {
-    margin: 0;
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #0b3b2e;
-  }
-  [data-theme="dark"] .auth-title {
-    color: #f8fafc;
-  }
-  .auth-subtitle {
-    margin: 6px 0 0;
-    font-size: 0.85rem;
-    color: #475569;
-  }
-  [data-theme="dark"] .auth-subtitle {
-    color: #94a3b8;
-  }
-  .auth-field {
-    margin-bottom: 16px;
-  }
+  .auth-title { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #0b3b2e; }
+  [data-theme="dark"] .auth-title { color: #f8fafc; }
+  .auth-subtitle { margin: 6px 0 0; font-size: 0.85rem; color: #475569; }
+  [data-theme="dark"] .auth-subtitle { color: #94a3b8; }
+  .auth-field { margin-bottom: 16px; }
   .auth-label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-    color: #334155;
+    display: block; font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; color: #334155;
   }
-  [data-theme="dark"] .auth-label {
-    color: #cbd5e1;
-  }
-  .auth-input-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
+  [data-theme="dark"] .auth-label { color: #cbd5e1; }
+  .auth-input-wrap { position: relative; display: flex; align-items: center; }
   .auth-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px 42px 11px 14px;
-    border-radius: 11px;
-    border: 1.5px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
-    font-size: 0.95rem;
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    width: 100%; box-sizing: border-box; padding: 11px 42px 11px 14px;
+    border-radius: 11px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+    color: #0f172a; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
   }
-  [data-theme="dark"] .auth-input {
-    background: #1e293b;
-    border-color: #334155;
-    color: #f8fafc;
-  }
+  [data-theme="dark"] .auth-input { background: #1e293b; border-color: #334155; color: #f8fafc; }
   .auth-input:focus {
-    outline: none;
-    border-color: #0b3b2e;
-    background: #ffffff;
+    outline: none; border-color: #0b3b2e; background: #ffffff;
     box-shadow: 0 0 0 3px rgba(11, 59, 46, 0.16);
   }
   [data-theme="dark"] .auth-input:focus {
-    border-color: #d4af37;
-    background: #0f172a;
+    border-color: #d4af37; background: #0f172a;
     box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
   }
   .auth-toggle-pass {
-    position: absolute;
-    right: 10px;
-    background: transparent;
-    border: none;
-    color: #64748b;
-    cursor: pointer;
-    padding: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
+    position: absolute; right: 10px; background: transparent; border: none;
+    color: #64748b; cursor: pointer; padding: 6px;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 8px;
   }
-  .auth-toggle-pass:hover {
-    color: #0b3b2e;
-    background: rgba(15, 23, 42, 0.06);
-  }
-  [data-theme="dark"] .auth-toggle-pass:hover {
-    color: #d4af37;
-    background: rgba(255, 255, 255, 0.08);
-  }
+  .auth-toggle-pass:hover { color: #0b3b2e; background: rgba(15, 23, 42, 0.06); }
+  [data-theme="dark"] .auth-toggle-pass:hover { color: #d4af37; background: rgba(255, 255, 255, 0.08); }
   .auth-options {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    font-size: 0.83rem;
-    color: #475569;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px; font-size: 0.83rem; color: #475569;
   }
-  [data-theme="dark"] .auth-options {
-    color: #94a3b8;
-  }
-  .auth-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .auth-check input {
-    accent-color: #0b3b2e;
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-  }
+  [data-theme="dark"] .auth-options { color: #94a3b8; }
+  .auth-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+  .auth-check input { accent-color: #0b3b2e; width: 16px; height: 16px; cursor: pointer; }
   .auth-submit {
-    width: 100%;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 11px;
+    width: 100%; padding: 12px 16px; border: none; border-radius: 11px;
     background: linear-gradient(135deg, #0b3b2e 0%, #115341 100%);
-    color: #ffffff;
-    font-size: 0.96rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgba(11, 59, 46, 0.28);
+    color: #ffffff; font-size: 0.96rem; font-weight: 700; letter-spacing: 0.01em;
+    cursor: pointer; box-shadow: 0 8px 18px rgba(11, 59, 46, 0.28);
     transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
   .auth-submit:hover:not(:disabled) {
-    filter: brightness(1.07);
-    box-shadow: 0 10px 22px rgba(11, 59, 46, 0.36);
-    transform: translateY(-1px);
+    filter: brightness(1.07); box-shadow: 0 10px 22px rgba(11, 59, 46, 0.36); transform: translateY(-1px);
   }
-  .auth-submit:active:not(:disabled) {
-    transform: translateY(0);
-  }
-  .auth-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
+  .auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   .auth-error {
-    display: none;
-    margin-bottom: 14px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #b91c1c;
-    font-size: 0.83rem;
-    font-weight: 600;
-    text-align: center;
+    display: none; margin-bottom: 14px; padding: 10px 12px; border-radius: 10px;
+    background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
+    font-size: 0.83rem; font-weight: 600; text-align: center;
   }
   [data-theme="dark"] .auth-error {
-    background: rgba(185, 28, 28, 0.18);
-    border-color: rgba(248, 113, 113, 0.35);
-    color: #fca5a5;
+    background: rgba(185, 28, 28, 0.18); border-color: rgba(248, 113, 113, 0.35); color: #fca5a5;
   }
-  .auth-error.visible {
-    display: block;
-  }
+  .auth-error.visible { display: block; }
   .auth-footer-note {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(148, 163, 184, 0.25);
-    text-align: center;
-    font-size: 0.76rem;
-    color: #64748b;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    text-align: center; font-size: 0.76rem; color: #64748b;
   }
   .logout-btn {
     border: 1px solid rgba(220, 38, 38, 0.35) !important;
@@ -255,14 +140,11 @@
     color: #fca5a5 !important;
     background: rgba(185, 28, 28, 0.2) !important;
   }
-  .logout-btn:hover {
-    background: rgba(220, 38, 38, 0.16) !important;
-  }
+  .logout-btn:hover { background: rgba(220, 38, 38, 0.16) !important; }
 </style>
 </head>
 <body class="auth-locked">
 
-<!-- PANTALLA DE INICIO DE SESIÓN -->
 <section id="authGate" aria-labelledby="authHeading" role="dialog" aria-modal="true">
   <div class="auth-card">
     <div class="auth-header">
@@ -314,7 +196,6 @@
   </div>
 </section>
 
-<!-- APLICACIÓN PRINCIPAL -->
 <a class="skip" href="#view">Saltar al contenido</a>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 <div class="app" id="appRoot" inert>
@@ -366,18 +247,9 @@
 </div>
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-<!-- CONTROL DE ACCESO CLIENT-SIDE PARA GITHUB PAGES -->
 <script>
 (function () {
   "use strict";
-
-  /**
-   * CONFIGURACIÓN DE USUARIOS AUTORIZADOS
-   * Las contraseñas se validan mediante su hash SHA-256 para evitar texto plano.
-   * Hash actual corresponde a: Torneo2026*
-   * Para generar uno nuevo desde Chrome DevTools (F12 -> Console), ejecuta:
-   *   await generarHashClave("TuNuevaContraseña")
-   */
   const AUTH_CONFIG = {
     storageKey: "javstesam_torneo_auth_v1",
     maxAttempts: 5,
@@ -394,7 +266,6 @@
     ]
   };
 
-  // Implementación SHA-256 con Web Crypto API + respaldo puro JS (funciona en https:// y file://)
   async function sha256Hex(message) {
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
       const msgBuffer = new TextEncoder().encode(message);
@@ -403,7 +274,6 @@
         .map(b => b.toString(16).padStart(2, "0"))
         .join("");
     }
-    // Respaldo SHA-256 puro en JavaScript para entornos locales sin contexto seguro
     function rightRotate(value, amount) {
       return (value >>> amount) | (value << (32 - amount));
     }
@@ -424,8 +294,8 @@
         k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
       }
     }
-    let padded = ascii + "\x80";
-    while ((padded.length % 64) - 56) padded += "\x00";
+    let padded = ascii + "";
+    while ((padded.length % 64) - 56) padded += " ";
     for (let i = 0; i < padded.length; i++) {
       const j = padded.charCodeAt(i);
       words[i >> 2] |= j << (((3 - i) % 4) * 8);
@@ -469,7 +339,6 @@
     return result;
   }
 
-  // Utilidad global para generar nuevos hashes desde la consola de Chrome DevTools
   window.generarHashClave = async function (nuevaClave) {
     const h = await sha256Hex(String(nuevaClave));
     console.log("%cNuevo Hash SHA-256 generado:", "color:#0b3b2e;font-weight:bold;", h);
@@ -532,7 +401,6 @@
     return false;
   }
 
-  // Verificar sesión activa inmediatamente al cargar
   checkExistingSession();
 
   togglePassBtn.addEventListener("click", function () {
@@ -544,18 +412,14 @@
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (submitBtn.disabled) return;
-
     const username = userInput.value.trim();
     const password = passInput.value;
-
     if (!username || !password) {
       showError("Por favor, ingresa tu usuario y contraseña.");
       return;
     }
-
     submitBtn.disabled = true;
     submitBtn.textContent = "Verificando...";
-
     try {
       const inputHash = await sha256Hex(password);
       const matchedUser = AUTH_CONFIG.users.find(
@@ -563,7 +427,6 @@
           u.username.toLowerCase() === username.toLowerCase() &&
           u.passwordHash === inputHash
       );
-
       if (matchedUser) {
         failedAttempts = 0;
         const payload = JSON.stringify({
@@ -581,7 +444,6 @@
         failedAttempts++;
         passInput.value = "";
         passInput.focus();
-
         if (failedAttempts >= AUTH_CONFIG.maxAttempts) {
           let remaining = AUTH_CONFIG.lockoutSeconds;
           showError(`Demasiados intentos fallidos. Espera ${remaining}s.`);

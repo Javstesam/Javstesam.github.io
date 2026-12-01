@@ -1,0 +1,87 @@
+/* ==========================================================================
+   ANÁLISIS, FIXTURE, ESTADÍSTICAS Y CARNETS IMPRIMIBLES (css/analisis.css)
+   ========================================================================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.match-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  flex: 1;
+}
+
+.score-pill {
+  background: #0b3b2e;
+  color: #fde68a;
+  border: 1px solid #d4af37;
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 9px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0b3b2e, #d4af37);
+  border-radius: 999px;
+}
+
+.carnet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.carnet-card {
+  border: 2px solid #0b3b2e;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  padding: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.carnet-top {
+  background: #0b3b2e;
+  color: #fde68a;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+@media print {
+  .sidebar, .topbar, .foot, .no-print { display: none !important; }
+  .view { padding: 0; max-width: 100%; }
+  body { background: #ffffff; color: #000000; }
+}
