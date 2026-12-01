@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Gestión deportiva integral: equipos, plantillas, fixture, eliminatorias manuales, actas, tabla de posiciones, estadísticas, carnets imprimibles y publicaciones para redes. Funciona sin internet.">
+<meta name="theme-color" content="#0b3b2e">
+<title>Gestión deportiva · Torneo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b3b2e'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d4af37' stroke-width='2.5'/%3E%3Cpath d='M32 15l4 8 9 1.4-6.5 6.3 1.5 8.9L32 35.4l-8 4.2 1.5-8.9L19 24.4l9-1.4z' fill='%23d4af37'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/gestion.css">
+<link rel="stylesheet" href="css/analisis.css">
+<style>
+  /* ==========================================================================
+     MÓDULO DE AUTENTICACIÓN (GITHUB PAGES - JAVSTESAM.GITHUB.IO)
+     Estilos encapsulados para no interferir con gestion.css ni analisis.css
+     ========================================================================== */
+  body.auth-locked {
+    overflow: hidden !important;
+  }
+  body.auth-locked .app,
+  body.auth-locked .modal,
+  body.auth-locked .toasts {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #authGate {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(212, 175, 55, 0.16), transparent 42%),
+      radial-gradient(circle at 82% 80%, rgba(16, 185, 129, 0.14), transparent 45%),
+      linear-gradient(145deg, #06211a 0%, #0b3b2e 52%, #07281f 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+  #authGate.auth-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 410px;
+    background: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    padding: 32px 28px 26px;
+    backdrop-filter: blur(12px);
+    animation: authSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-theme="dark"] .auth-card {
+    background: rgba(15, 23, 42, 0.96);
+    color: #f8fafc;
+    border-color: rgba(212, 175, 55, 0.35);
+  }
+  @keyframes authSlideUp {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .auth-badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #0b3b2e;
+    border: 2.5px solid #d4af37;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(11, 59, 46, 0.35);
+  }
+  .auth-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0b3b2e;
+  }
+  [data-theme="dark"] .auth-title {
+    color: #f8fafc;
+  }
+  .auth-subtitle {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: #475569;
+  }
+  [data-theme="dark"] .auth-subtitle {
+    color: #94a3b8;
+  }
+  .auth-field {
+    margin-bottom: 16px;
+  }
+  .auth-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+  [data-theme="dark"] .auth-label {
+    color: #cbd5e1;
+  }
+  .auth-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .auth-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 42px 11px 14px;
+    border-radius: 11px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  [data-theme="dark"] .auth-input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+  }
+  .auth-input:focus {
+    outline: none;
+    border-color: #0b3b2e;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(11, 59, 46, 0.16);
+  }
+  [data-theme="dark"] .auth-input:focus {
+    border-color: #d4af37;
+    background: #0f172a;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+  }
+  .auth-toggle-pass {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+  }
+  .auth-toggle-pass:hover {
+    color: #0b3b2e;
+    background: rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] .auth-toggle-pass:hover {
+    color: #d4af37;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    font-size: 0.83rem;
+    color: #475569;
+  }
+  [data-theme="dark"] .auth-options {
+    color: #94a3b8;
+  }
+  .auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .auth-check input {
+    accent-color: #0b3b2e;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .auth-submit {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0b3b2e 0%, #115341 100%);
+    color: #ffffff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(11, 59, 46, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .auth-submit:hover:not(:disabled) {
+    filter: brightness(1.07);
+    box-shadow: 0 10px 22px rgba(11, 59, 46, 0.36);
+    transform: translateY(-1px);
+  }
+  .auth-submit:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .auth-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .auth-error {
+    display: none;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.83rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  [data-theme="dark"] .auth-error {
+    background: rgba(185, 28, 28, 0.18);
+    border-color: rgba(248, 113, 113, 0.35);
+    color: #fca5a5;
+  }
+  .auth-error.visible {
+    display: block;
+  }
+  .auth-footer-note {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    text-align: center;
+    font-size: 0.76rem;
+    color: #64748b;
+  }
+  .logout-btn {
+    border: 1px solid rgba(220, 38, 38, 0.35) !important;
+    color: #b91c1c !important;
+    background: rgba(254, 226, 226, 0.45) !important;
+    font-weight: 700;
+  }
+  [data-theme="dark"] .logout-btn {
+    color: #fca5a5 !important;
+    background: rgba(185, 28, 28, 0.2) !important;
+  }
+  .logout-btn:hover {
+    background: rgba(220, 38, 38, 0.16) !important;
+  }
+</style>
+</head>
+<body class="auth-locked">
+
+<!-- PANTALLA DE INICIO DE SESIÓN -->
+<section id="authGate" aria-labelledby="authHeading" role="dialog" aria-modal="true">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-badge" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <path d="M32 10l5.5 11.2 12.3 1.8-8.9 8.7 2.1 12.2L32 38.1l-11 5.8 2.1-12.2-8.9-8.7 12.3-1.8z" fill="#d4af37"/>
+        </svg>
+      </div>
+      <h2 class="auth-title" id="authHeading">Acceso al Sistema</h2>
+      <p class="auth-subtitle">Gestión Deportiva · Campeonato 2026</p>
+    </div>
+
+    <div class="auth-error" id="authError" role="alert" aria-live="assertive"></div>
+
+    <form id="authForm" autocomplete="on" novalidate>
+      <div class="auth-field">
+        <label class="auth-label" for="authUser">Usuario</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" id="authUser" name="username" type="text" autocomplete="username" placeholder="Ingresa tu usuario" required autofocus>
+        </div>
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="authPass">Contraseña</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" id="authPass" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+          <button class="auth-toggle-pass" id="togglePassBtn" type="button" aria-label="Mostrar u ocultar contraseña" title="Mostrar/Ocultar contraseña">
+            <svg id="eyeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-options">
+        <label class="auth-check">
+          <input type="checkbox" id="authRemember" checked>
+          <span>Mantener sesión iniciada</span>
+        </label>
+      </div>
+
+      <button class="auth-submit" id="authSubmitBtn" type="submit">Ingresar al Panel</button>
+    </form>
+
+    <div class="auth-footer-note">
+      Plataforma protegida · Uso exclusivo autorizado
+    </div>
+  </div>
+</section>
+
+<!-- APLICACIÓN PRINCIPAL -->
+<a class="skip" href="#view">Saltar al contenido</a>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="app" id="appRoot" inert>
+  <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+    <div class="brand">
+      <div class="crest" id="brandCrest" aria-hidden="true"></div>
+      <div class="brand-text">
+        <div class="brand-name" id="brandName">Campeonato 2026</div>
+        <div class="brand-sub" id="brandSub">Gestión deportiva</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Secciones"></nav>
+    <div class="side-card">
+      <div class="row"><span class="dot ok" id="sideDot"></span><span id="sideStatus">Datos guardados</span></div>
+      <div class="hint">Funciona sin internet. Respalda en <b>Ajustes → Datos</b>.</div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"></button>
+      <div class="page-head">
+        <span class="kicker" id="pageKicker">Torneo</span>
+        <h1 class="page-title" id="pageTitle">Panel</h1>
+      </div>
+      <div class="top-actions">
+        <label class="sr-only" for="tournamentSelect">Torneo activo</label>
+        <label class="sr-only" for="categorySelect">Categoría</label><select id="categorySelect" style="width:auto;max-width:170px" aria-label="Categoría"></select><select id="tournamentSelect" style="width:auto;min-width:180px;max-width:250px;padding:7px 32px 7px 11px;font-size:12px;font-weight:700"></select>
+        <button class="btn gold backup-btn" type="button" data-action="export-json" title="Guardar todos los datos en un archivo JSON"><span style="font-size:22px" aria-hidden="true">⬇</span> Guardar JSON</button>
+        <button class="btn primary backup-btn" type="button" data-action="import-json" title="Restaurar datos desde un archivo JSON"><span style="font-size:22px" aria-hidden="true">↥</span> Restaurar JSON</button>
+        <span class="saved" id="savedChip" title="Estado de guardado"><span class="dot ok" style="width:6px;height:6px"></span> Guardado</span>
+        <button class="btn icon ghost" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema"></button>
+        <button class="btn primary" type="button" data-action="new-match" id="topNewMatch">Partido</button>
+        <button class="btn logout-btn" type="button" id="logoutBtn" title="Cerrar sesión y bloquear acceso">Salir</button>
+      </div>
+    </header>
+    <main aria-labelledby="pageTitle" class="view" id="view" tabindex="-1"></main>
+    <footer class="foot" id="foot"></footer>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-head">
+      <div style="min-width:0"><h3 id="modalTitle">Título</h3><div class="sub" id="modalSub"></div></div>
+      <button class="x" type="button" id="modalClose" aria-label="Cerrar"></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- CONTROL DE ACCESO CLIENT-SIDE PARA GITHUB PAGES -->
+<script>
+(function () {
+  "use strict";
+
+  /**
+   * CONFIGURACIÓN DE USUARIOS AUTORIZADOS
+   * Las contraseñas se validan mediante su hash SHA-256 para evitar texto plano.
+   * Hash actual corresponde a: Torneo2026*
+   * Para generar uno nuevo desde Chrome DevTools (F12 -> Console), ejecuta:
+   *   await generarHashClave("TuNuevaContraseña")
+   */
+  const AUTH_CONFIG = {
+    storageKey: "javstesam_torneo_auth_v1",
+    maxAttempts: 5,
+    lockoutSeconds: 15,
+    users: [
+      {
+        username: "Javstesam",
+        passwordHash: "ce798ee6fce74daa54754ded70e66e1ed3f2e123e276c7d2073032c5fd85abe0"
+      },
+      {
+        username: "admin",
+        passwordHash: "ce798ee6fce74daa54754ded70e66e1ed3f2e123e276c7d2073032c5fd85abe0"
+      }
+    ]
+  };
+
+  // Implementación SHA-256 con Web Crypto API + respaldo puro JS (funciona en https:// y file://)
+  async function sha256Hex(message) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgBuffer);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    // Respaldo SHA-256 puro en JavaScript para entornos locales sin contexto seguro
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const mathPow = Math.pow;
+    const maxWord = mathPow(2, 32);
+    let result = "";
+    const words = [];
+    const ascii = unescape(encodeURIComponent(message));
+    const asciiBitLength = ascii.length * 8;
+    const hash = [];
+    const k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    let padded = ascii + "\x80";
+    while ((padded.length % 64) - 56) padded += "\x00";
+    for (let i = 0; i < padded.length; i++) {
+      const j = padded.charCodeAt(i);
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (let j = 0; j < words.length; ) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 =
+          hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) +
+          k[i] +
+          (w[i] =
+            i < 16
+              ? w[i]
+              : (w[i - 16] +
+                  (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                  w[i - 7] +
+                  (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                0);
+        const temp2 =
+          (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? 0 : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  // Utilidad global para generar nuevos hashes desde la consola de Chrome DevTools
+  window.generarHashClave = async function (nuevaClave) {
+    const h = await sha256Hex(String(nuevaClave));
+    console.log("%cNuevo Hash SHA-256 generado:", "color:#0b3b2e;font-weight:bold;", h);
+    return h;
+  };
+
+  const gate = document.getElementById("authGate");
+  const appRoot = document.getElementById("appRoot");
+  const form = document.getElementById("authForm");
+  const userInput = document.getElementById("authUser");
+  const passInput = document.getElementById("authPass");
+  const rememberCheck = document.getElementById("authRemember");
+  const errorBox = document.getElementById("authError");
+  const submitBtn = document.getElementById("authSubmitBtn");
+  const togglePassBtn = document.getElementById("togglePassBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  let failedAttempts = 0;
+  let lockTimer = null;
+
+  function unlockApp() {
+    document.body.classList.remove("auth-locked");
+    if (appRoot) appRoot.removeAttribute("inert");
+    if (gate) gate.classList.add("auth-hidden");
+    errorBox.classList.remove("visible");
+  }
+
+  function lockApp() {
+    localStorage.removeItem(AUTH_CONFIG.storageKey);
+    sessionStorage.removeItem(AUTH_CONFIG.storageKey);
+    document.body.classList.add("auth-locked");
+    if (appRoot) appRoot.setAttribute("inert", "");
+    if (gate) gate.classList.remove("auth-hidden");
+    passInput.value = "";
+    userInput.focus();
+  }
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add("visible");
+  }
+
+  function checkExistingSession() {
+    const saved =
+      localStorage.getItem(AUTH_CONFIG.storageKey) ||
+      sessionStorage.getItem(AUTH_CONFIG.storageKey);
+    if (!saved) return false;
+    try {
+      const parsed = JSON.parse(saved);
+      const validUser = AUTH_CONFIG.users.some(
+        u =>
+          u.username.toLowerCase() === String(parsed.u || "").toLowerCase() &&
+          u.passwordHash === parsed.h
+      );
+      if (validUser) {
+        unlockApp();
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  // Verificar sesión activa inmediatamente al cargar
+  checkExistingSession();
+
+  togglePassBtn.addEventListener("click", function () {
+    const isPassword = passInput.type === "password";
+    passInput.type = isPassword ? "text" : "password";
+    passInput.focus();
+  });
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    const username = userInput.value.trim();
+    const password = passInput.value;
+
+    if (!username || !password) {
+      showError("Por favor, ingresa tu usuario y contraseña.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Verificando...";
+
+    try {
+      const inputHash = await sha256Hex(password);
+      const matchedUser = AUTH_CONFIG.users.find(
+        u =>
+          u.username.toLowerCase() === username.toLowerCase() &&
+          u.passwordHash === inputHash
+      );
+
+      if (matchedUser) {
+        failedAttempts = 0;
+        const payload = JSON.stringify({
+          u: matchedUser.username,
+          h: matchedUser.passwordHash,
+          t: Date.now()
+        });
+        if (rememberCheck.checked) {
+          localStorage.setItem(AUTH_CONFIG.storageKey, payload);
+        } else {
+          sessionStorage.setItem(AUTH_CONFIG.storageKey, payload);
+        }
+        unlockApp();
+      } else {
+        failedAttempts++;
+        passInput.value = "";
+        passInput.focus();
+
+        if (failedAttempts >= AUTH_CONFIG.maxAttempts) {
+          let remaining = AUTH_CONFIG.lockoutSeconds;
+          showError(`Demasiados intentos fallidos. Espera ${remaining}s.`);
+          clearInterval(lockTimer);
+          lockTimer = setInterval(() => {
+            remaining--;
+            if (remaining <= 0) {
+              clearInterval(lockTimer);
+              failedAttempts = 0;
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Ingresar al Panel";
+              errorBox.classList.remove("visible");
+            } else {
+              showError(`Demasiados intentos fallidos. Espera ${remaining}s.`);
+            }
+          }, 1000);
+          return;
+        } else {
+          showError("Usuario o contraseña incorrectos.");
+        }
+      }
+    } finally {
+      if (failedAttempts < AUTH_CONFIG.maxAttempts) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Ingresar al Panel";
+      }
+    }
+  });
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      lockApp();
+    });
+  }
+})();
+</script>
+
+<script src="vendor/jszip.min.js" defer></script>
+<script src="js/escudos.c5a531a9c760.js" defer></script>
+<script src="js/gestion.js" defer></script>
+</body>
+</html>
