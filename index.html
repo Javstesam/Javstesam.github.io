@@ -483,6 +483,32 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
 }
 .logout-btn{background:var(--danger-soft);color:var(--danger);border-color:transparent;box-shadow:none}
 .logout-btn:hover{background:var(--danger);color:#fff;border-color:transparent}
+
+/* ---------- Registro de equipos autorizados ---------- */
+#authGate [hidden],#authDevicesDlg[hidden],#devicesBtn[hidden]{display:none!important}
+.auth-notice{margin-bottom:14px;padding:10px 12px;border-radius:11px;background:var(--warn-soft);color:var(--warn);border:1px solid rgba(161,92,7,.25);font-size:12.5px;font-weight:600;line-height:1.45}
+.auth-notice.danger{background:var(--danger-soft);color:var(--danger);border-color:rgba(180,35,24,.25)}
+.auth-code-row{display:flex;gap:8px;align-items:center}
+.auth-code-row code{flex:1;min-width:0;padding:10px 12px;border-radius:11px;background:var(--surface-3);border:1px dashed var(--line-2);font-family:var(--mono);font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all}
+.auth-mini{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-weight:700;font-size:12.5px;white-space:nowrap}
+.auth-mini:hover{background:var(--surface-3)}
+.auth-hint{font-size:12px;color:var(--muted);font-weight:600;line-height:1.5;margin-top:4px}
+#authDevicesDlg{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(7,36,28,.6);backdrop-filter:blur(3px)}
+.adv-card{width:min(640px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-radius:20px;border:1px solid rgba(212,175,55,.45);box-shadow:var(--sh-lg);overflow:hidden}
+.adv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.adv-head h3{font-family:var(--display);font-size:17px;font-weight:800}
+.adv-x{width:34px;height:34px;border:0;border-radius:10px;background:transparent;font-size:16px;color:var(--muted)}
+.adv-x:hover{background:var(--surface-3);color:var(--ink)}
+.adv-body{padding:16px 20px 20px;overflow:auto;display:grid;gap:18px}
+.adv-sec h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.adv-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.adv-list li{padding:8px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.adv-list li small{color:var(--muted);font-family:var(--mono)}
+.adv-list li.adv-empty{color:var(--muted-2);font-weight:600;border-style:dashed}
+.adv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:520px){.adv-row{grid-template-columns:1fr}}
+.adv-snippet{width:100%;min-height:54px;font-family:var(--mono);font-size:12.5px;resize:vertical}
+.adv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style>
 </head>
 <body class="auth-locked">
@@ -495,9 +521,35 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
         </svg>
       </div>
       <h2 class="auth-title" id="authHeading">Acceso al Sistema</h2>
-      <p class="auth-sub">Gestión deportiva · Campeonato 2026</p>
+      <p class="auth-sub" id="authSub">Gestión deportiva · Campeonato 2026</p>
     </div>
     <div class="auth-err" id="authError" role="alert" aria-live="assertive"></div>
+    <div id="authDevicePanel" hidden>
+      <div class="auth-notice"><b>Este equipo aún no está registrado.</b> Pídele al administrador que lo autorice, o autorízalo tú con las credenciales de administrador.</div>
+      <div class="auth-field">
+        <span class="auth-label">Código de este equipo</span>
+        <div class="auth-code-row"><code id="authDeviceCode">PC-····-····-····</code><button type="button" class="auth-mini" id="authCopyCode">Copiar</button></div>
+      </div>
+      <form id="authDeviceForm" autocomplete="off" novalidate>
+        <div class="auth-field">
+          <label class="auth-label" for="authDevName">Nombre del equipo</label>
+          <input id="authDevName" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: Computador mesa de control">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="authAdminUser">Usuario administrador</label>
+          <input id="authAdminUser" type="text" autocomplete="off" placeholder="Usuario del administrador">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="authAdminPass">Contraseña del administrador</label>
+          <input id="authAdminPass" type="password" autocomplete="new-password" placeholder="Contraseña del administrador">
+        </div>
+        <button class="auth-submit" id="authDeviceBtn" type="submit">Autorizar este equipo</button>
+      </form>
+    </div>
+    <div id="authHostPanel" hidden>
+      <div class="auth-notice danger"><b>Acceso no permitido desde esta dirección.</b><br><span id="authHostName"></span></div>
+      <p class="auth-hint">Si eres administrador, agrega esta dirección en <b>allowedHosts</b> dentro de <b>AUTH_CONFIG</b> y vuelve a subir el archivo.</p>
+    </div>
     <form id="authForm" autocomplete="on" novalidate>
       <div class="auth-field">
         <label class="auth-label" for="authUser">Usuario</label>
@@ -526,6 +578,47 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
     <div class="auth-foot">Plataforma protegida · Uso exclusivo autorizado</div>
   </div>
 </section>
+<div id="authDevicesDlg" role="dialog" aria-modal="true" aria-labelledby="authDevicesTitle" hidden>
+  <div class="adv-card">
+    <div class="adv-head">
+      <h3 id="authDevicesTitle">Equipos autorizados</h3>
+      <button type="button" class="adv-x" id="advClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="adv-body">
+      <div class="adv-sec">
+        <h4>Este equipo</h4>
+        <div class="auth-code-row"><code id="advThis">—</code><button type="button" class="auth-mini" id="advCopyThis">Copiar</button></div>
+        <p class="auth-hint" id="advThisState"></p>
+        <div class="adv-actions"><button type="button" class="auth-mini" id="advRevoke" hidden>Quitar autorización de este navegador</button></div>
+      </div>
+      <div class="adv-sec">
+        <h4>Lista permanente (en el archivo)</h4>
+        <ul class="adv-list" id="advFileList"></ul>
+      </div>
+      <div class="adv-sec">
+        <h4>Autorizados en este navegador</h4>
+        <ul class="adv-list" id="advLocalList"></ul>
+      </div>
+      <div class="adv-sec">
+        <h4>Registrar otro equipo en la lista permanente</h4>
+        <div class="adv-row">
+          <input id="advId" type="text" maxlength="17" autocomplete="off" placeholder="Código: PC-ABCD-EFGH-JKLM" aria-label="Código del equipo">
+          <input id="advName" type="text" maxlength="40" autocomplete="off" placeholder="Nombre del equipo" aria-label="Nombre del equipo">
+        </div>
+        <textarea class="adv-snippet" id="advSnippet" readonly aria-label="Línea para pegar en el archivo"></textarea>
+        <div class="adv-actions">
+          <button type="button" class="auth-mini" id="advGen">Generar línea</button>
+          <button type="button" class="auth-mini" id="advCopy">Copiar línea</button>
+        </div>
+        <p class="auth-hint" id="advMsg" role="status"></p>
+      </div>
+      <div class="adv-sec">
+        <h4>Últimos accesos en este navegador</h4>
+        <ul class="adv-list" id="advLog"></ul>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="protectedShell" inert>
 <a class="skip" href="#view">Saltar al contenido</a>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -559,6 +652,7 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
         <span class="saved" id="savedChip" title="Estado de guardado"><span class="dot ok" style="width:6px;height:6px"></span> Guardado</span>
         <button class="btn icon ghost" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema"></button>
         <button class="btn primary" type="button" data-action="new-match" id="topNewMatch">Partido</button>
+        <button class="btn" type="button" id="devicesBtn" title="Equipos autorizados" hidden>Equipos</button>
         <button class="btn logout-btn" type="button" id="logoutBtn" title="Cerrar sesión y bloquear acceso">Salir</button>
       </div>
     </header>
@@ -582,17 +676,48 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
 (function () {
   "use strict";
 
+  /* =====================================================================
+     CONFIGURACIÓN DE ACCESO  (edita solo este bloque)
+     ---------------------------------------------------------------------
+     1) users          → usuarios y hash SHA-256 de su contraseña.
+                         role "admin" puede autorizar equipos.
+     2) allowedHosts   → direcciones desde las que puede abrirse la página
+                         (localhost, IP de red local, tu usuario.github.io).
+                         Se acepta * como comodín.
+     3) devices        → LISTA PERMANENTE de equipos autorizados. Cada
+                         computadora muestra su código "PC-XXXX-XXXX-XXXX";
+                         pégalo aquí con un nombre y vuelve a subir el archivo.
+     4) requireDevice  → true = solo ingresan equipos registrados.
+     ===================================================================== */
   const AUTH_CONFIG = {
     storageKey: "javstesam_torneo_auth_v1",
+    deviceKey: "javstesam_torneo_device_v1",
+    localDevicesKey: "javstesam_torneo_devices_local_v1",
+    logKey: "javstesam_torneo_access_log_v1",
     maxAttempts: 5,
     lockoutSeconds: 15,
+    requireDevice: true,
+    allowFileProtocol: true,
+    allowedHosts: [
+      "localhost",
+      "127.0.0.1",
+      "::1",
+      "192.168.*",
+      "10.*",
+      "*.github.io"
+    ],
+    devices: [
+      // { id: "PC-XXXX-XXXX-XXXX", name: "Computador mesa de control" },
+    ],
     users: [
       {
         username: "Javstesam",
+        role: "admin",
         passwordHash: "ce798ee6fce74daa54754ded70e66e1ed3f2e123e276c7d2073032c5fd85abe0"
       },
       {
         username: "admin",
+        role: "admin",
         passwordHash: "ce798ee6fce74daa54754ded70e66e1ed3f2e123e276c7d2073032c5fd85abe0"
       }
     ]
@@ -671,70 +796,237 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
     return result;
   }
 
+
   window.generarHashClave = async function (nuevaClave) {
     const h = await sha256Hex(String(nuevaClave));
     console.log("%cNuevo Hash SHA-256 generado:", "color:#0b3b2e;font-weight:bold;", h);
     return h;
   };
 
-  const gate = document.getElementById("authGate");
-  const shell = document.getElementById("protectedShell");
-  const form = document.getElementById("authForm");
-  const userInput = document.getElementById("authUser");
-  const passInput = document.getElementById("authPass");
-  const rememberCheck = document.getElementById("authRemember");
-  const errorBox = document.getElementById("authError");
-  const submitBtn = document.getElementById("authSubmitBtn");
-  const togglePassBtn = document.getElementById("togglePassBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
+  /* ---------- Referencias al DOM ---------- */
+  const $ = id => document.getElementById(id);
+  const gate = $("authGate");
+  const shell = $("protectedShell");
+  const form = $("authForm");
+  const userInput = $("authUser");
+  const passInput = $("authPass");
+  const rememberCheck = $("authRemember");
+  const errorBox = $("authError");
+  const submitBtn = $("authSubmitBtn");
+  const togglePassBtn = $("togglePassBtn");
+  const logoutBtn = $("logoutBtn");
+  const heading = $("authHeading");
+  const subEl = $("authSub");
+  const devicePanel = $("authDevicePanel");
+  const hostPanel = $("authHostPanel");
+  const codeEl = $("authDeviceCode");
+  const copyCodeBtn = $("authCopyCode");
+  const deviceForm = $("authDeviceForm");
+  const devName = $("authDevName");
+  const adminUser = $("authAdminUser");
+  const adminPass = $("authAdminPass");
+  const deviceBtn = $("authDeviceBtn");
+  const hostNameEl = $("authHostName");
+  const devicesBtn = $("devicesBtn");
+  const dlg = $("authDevicesDlg");
 
-  let failedAttempts = 0;
-  let lockTimer = null;
-
-  function unlockApp() {
-    document.body.classList.remove("auth-locked");
-    if (shell) shell.removeAttribute("inert");
-    if (gate) gate.classList.add("auth-hidden");
-    errorBox.classList.remove("visible");
-  }
-
-  function lockApp() {
-    localStorage.removeItem(AUTH_CONFIG.storageKey);
-    sessionStorage.removeItem(AUTH_CONFIG.storageKey);
-    document.body.classList.add("auth-locked");
-    if (shell) shell.setAttribute("inert", "");
-    if (gate) gate.classList.remove("auth-hidden");
-    passInput.value = "";
-    userInput.focus();
-  }
-
+  /* ---------- Utilidades ---------- */
   function showError(msg) {
     errorBox.textContent = msg;
     errorBox.classList.add("visible");
   }
+  function hideError() {
+    errorBox.classList.remove("visible");
+  }
+  async function copyText(text, btn) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0;left:-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (__) {}
+      ta.remove();
+    }
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = "¡Copiado!";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+  }
 
+  /* ---------- Control de anfitrión (localhost / IP / github.io) ---------- */
+  function hostAllowed() {
+    if (location.protocol === "file:") return !!AUTH_CONFIG.allowFileProtocol;
+    const h = (location.hostname || "").replace(/^\[|\]$/g, "").toLowerCase();
+    return AUTH_CONFIG.allowedHosts.some(function (p) {
+      const re = new RegExp(
+        "^" + String(p).toLowerCase().replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$"
+      );
+      return re.test(h);
+    });
+  }
+
+  /* ---------- Código único de cada equipo ---------- */
+  function randomCode(n) {
+    const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const bytes = new Uint8Array(n);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < n; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.from(bytes, b => abc[b % abc.length]).join("");
+  }
+  const ID_RE = /^PC-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+  function getDeviceId() {
+    let id = null;
+    try { id = localStorage.getItem(AUTH_CONFIG.deviceKey); } catch (_) {}
+    if (!id || !ID_RE.test(id)) {
+      const r = randomCode(12);
+      id = "PC-" + r.slice(0, 4) + "-" + r.slice(4, 8) + "-" + r.slice(8, 12);
+      try { localStorage.setItem(AUTH_CONFIG.deviceKey, id); } catch (_) {}
+    }
+    return id;
+  }
+  const DEVICE_ID = getDeviceId();
+
+  function readLocalDevices() {
+    try {
+      const a = JSON.parse(localStorage.getItem(AUTH_CONFIG.localDevicesKey) || "[]");
+      return Array.isArray(a) ? a : [];
+    } catch (_) { return []; }
+  }
+  function writeLocalDevices(list) {
+    try { localStorage.setItem(AUTH_CONFIG.localDevicesKey, JSON.stringify(list)); } catch (_) {}
+  }
+  function deviceAuthorized() {
+    if (!AUTH_CONFIG.requireDevice) return true;
+    return (
+      AUTH_CONFIG.devices.some(d => d.id === DEVICE_ID) ||
+      readLocalDevices().some(d => d.id === DEVICE_ID)
+    );
+  }
+
+  /* ---------- Registro de accesos (solo en este navegador) ---------- */
+  function readLog() {
+    try {
+      const a = JSON.parse(localStorage.getItem(AUTH_CONFIG.logKey) || "[]");
+      return Array.isArray(a) ? a : [];
+    } catch (_) { return []; }
+  }
+  function logAccess(user) {
+    try {
+      const l = readLog();
+      l.unshift({ u: user, d: DEVICE_ID, t: Date.now() });
+      localStorage.setItem(AUTH_CONFIG.logKey, JSON.stringify(l.slice(0, 50)));
+    } catch (_) {}
+  }
+
+  /* ---------- Paneles de la pantalla de acceso ---------- */
+  const panels = { login: form, device: devicePanel, host: hostPanel };
+  const titles = {
+    login: ["Acceso al Sistema", "Gestión deportiva · Campeonato 2026"],
+    device: ["Equipo no registrado", "Solo los equipos autorizados pueden ingresar"],
+    host: ["Acceso restringido", "Esta dirección no está permitida"]
+  };
+  function showPanel(name) {
+    Object.keys(panels).forEach(k => { panels[k].hidden = k !== name; });
+    heading.textContent = titles[name][0];
+    subEl.textContent = titles[name][1];
+    hideError();
+    if (name === "device") {
+      codeEl.textContent = DEVICE_ID;
+      setTimeout(() => devName.focus(), 0);
+    } else if (name === "login") {
+      setTimeout(() => userInput.focus(), 0);
+    } else if (name === "host") {
+      hostNameEl.textContent =
+        location.protocol === "file:" ? "Archivo local (file://)" : (location.host || location.hostname);
+    }
+  }
+
+  /* ---------- Bloqueo de intentos ---------- */
+  let failedAttempts = 0;
+  let lockTimer = null;
+  function handleFail(btn, idleLabel, msg) {
+    failedAttempts++;
+    if (failedAttempts >= AUTH_CONFIG.maxAttempts) {
+      let remaining = AUTH_CONFIG.lockoutSeconds;
+      btn.disabled = true;
+      btn.textContent = idleLabel;
+      showError("Demasiados intentos fallidos. Espera " + remaining + "s.");
+      clearInterval(lockTimer);
+      lockTimer = setInterval(function () {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(lockTimer);
+          failedAttempts = 0;
+          btn.disabled = false;
+          hideError();
+        } else {
+          showError("Demasiados intentos fallidos. Espera " + remaining + "s.");
+        }
+      }, 1000);
+    } else {
+      btn.disabled = false;
+      btn.textContent = idleLabel;
+      showError(msg);
+    }
+  }
+
+  /* ---------- Sesión ---------- */
+  function findUser(name) {
+    return AUTH_CONFIG.users.find(u => u.username.toLowerCase() === String(name || "").toLowerCase());
+  }
+  function unlockApp(user) {
+    document.body.classList.remove("auth-locked");
+    if (shell) shell.removeAttribute("inert");
+    if (gate) gate.classList.add("auth-hidden");
+    hideError();
+    if (devicesBtn) devicesBtn.hidden = !(user && user.role === "admin");
+  }
+  function lockApp() {
+    try {
+      localStorage.removeItem(AUTH_CONFIG.storageKey);
+      sessionStorage.removeItem(AUTH_CONFIG.storageKey);
+    } catch (_) {}
+    document.body.classList.add("auth-locked");
+    if (shell) shell.setAttribute("inert", "");
+    if (gate) gate.classList.remove("auth-hidden");
+    if (devicesBtn) devicesBtn.hidden = true;
+    closeDlg();
+    passInput.value = "";
+    start();
+  }
   function checkExistingSession() {
-    const saved =
-      localStorage.getItem(AUTH_CONFIG.storageKey) ||
-      sessionStorage.getItem(AUTH_CONFIG.storageKey);
+    let saved = null;
+    try {
+      saved = localStorage.getItem(AUTH_CONFIG.storageKey) || sessionStorage.getItem(AUTH_CONFIG.storageKey);
+    } catch (_) {}
     if (!saved) return false;
     try {
       const parsed = JSON.parse(saved);
-      const validUser = AUTH_CONFIG.users.some(
-        u =>
-          u.username.toLowerCase() === String(parsed.u || "").toLowerCase() &&
-          u.passwordHash === parsed.h
-      );
-      if (validUser) {
-        unlockApp();
+      const u = findUser(parsed.u);
+      if (u && u.passwordHash === parsed.h) {
+        unlockApp(u);
         return true;
       }
     } catch (_) {}
     return false;
   }
 
-  checkExistingSession();
+  /* ---------- Arranque: anfitrión → equipo → usuario ---------- */
+  function start() {
+    if (!hostAllowed()) { showPanel("host"); return; }
+    if (!deviceAuthorized()) { showPanel("device"); return; }
+    showPanel("login");
+    checkExistingSession();
+  }
 
+  /* ---------- Eventos: acceso con usuario y contraseña ---------- */
   togglePassBtn.addEventListener("click", function () {
     passInput.type = passInput.type === "password" ? "text" : "password";
     passInput.focus();
@@ -743,6 +1035,7 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (submitBtn.disabled) return;
+    if (!hostAllowed() || !deviceAuthorized()) { start(); return; }
     const username = userInput.value.trim();
     const password = passInput.value;
     if (!username || !password) {
@@ -753,55 +1046,172 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
     submitBtn.textContent = "Verificando...";
     try {
       const inputHash = await sha256Hex(password);
-      const matchedUser = AUTH_CONFIG.users.find(
-        u =>
-          u.username.toLowerCase() === username.toLowerCase() &&
-          u.passwordHash === inputHash
+      const matched = AUTH_CONFIG.users.find(
+        u => u.username.toLowerCase() === username.toLowerCase() && u.passwordHash === inputHash
       );
-      if (matchedUser) {
+      if (matched) {
         failedAttempts = 0;
-        const payload = JSON.stringify({
-          u: matchedUser.username,
-          h: matchedUser.passwordHash,
-          t: Date.now()
-        });
-        if (rememberCheck.checked) {
-          localStorage.setItem(AUTH_CONFIG.storageKey, payload);
-        } else {
-          sessionStorage.setItem(AUTH_CONFIG.storageKey, payload);
-        }
-        unlockApp();
-      } else {
-        failedAttempts++;
-        passInput.value = "";
-        passInput.focus();
-        if (failedAttempts >= AUTH_CONFIG.maxAttempts) {
-          let remaining = AUTH_CONFIG.lockoutSeconds;
-          showError(`Demasiados intentos fallidos. Espera ${remaining}s.`);
-          clearInterval(lockTimer);
-          lockTimer = setInterval(() => {
-            remaining--;
-            if (remaining <= 0) {
-              clearInterval(lockTimer);
-              failedAttempts = 0;
-              submitBtn.disabled = false;
-              submitBtn.textContent = "Ingresar al Panel";
-              errorBox.classList.remove("visible");
-            } else {
-              showError(`Demasiados intentos fallidos. Espera ${remaining}s.`);
-            }
-          }, 1000);
-          return;
-        } else {
-          showError("Usuario o contraseña incorrectos.");
-        }
-      }
-    } finally {
-      if (failedAttempts < AUTH_CONFIG.maxAttempts) {
+        const payload = JSON.stringify({ u: matched.username, h: matched.passwordHash, t: Date.now() });
+        try {
+          if (rememberCheck.checked) localStorage.setItem(AUTH_CONFIG.storageKey, payload);
+          else sessionStorage.setItem(AUTH_CONFIG.storageKey, payload);
+        } catch (_) {}
+        logAccess(matched.username);
         submitBtn.disabled = false;
         submitBtn.textContent = "Ingresar al Panel";
+        unlockApp(matched);
+      } else {
+        passInput.value = "";
+        passInput.focus();
+        handleFail(submitBtn, "Ingresar al Panel", "Usuario o contraseña incorrectos.");
       }
+    } catch (_) {
+      handleFail(submitBtn, "Ingresar al Panel", "No se pudo verificar. Intenta de nuevo.");
     }
+  });
+
+  /* ---------- Eventos: autorizar este equipo (administrador) ---------- */
+  copyCodeBtn.addEventListener("click", () => copyText(DEVICE_ID, copyCodeBtn));
+
+  deviceForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (deviceBtn.disabled) return;
+    const u = adminUser.value.trim();
+    const p = adminPass.value;
+    if (!u || !p) {
+      showError("Ingresa el usuario y la contraseña del administrador.");
+      return;
+    }
+    const name = (devName.value || "").trim().slice(0, 40) || ("Equipo " + DEVICE_ID.slice(-4));
+    deviceBtn.disabled = true;
+    deviceBtn.textContent = "Verificando...";
+    try {
+      const h = await sha256Hex(p);
+      const adm = AUTH_CONFIG.users.find(
+        x => x.role === "admin" && x.username.toLowerCase() === u.toLowerCase() && x.passwordHash === h
+      );
+      if (!adm) {
+        adminPass.value = "";
+        adminPass.focus();
+        handleFail(deviceBtn, "Autorizar este equipo", "Credenciales de administrador incorrectas.");
+        return;
+      }
+      failedAttempts = 0;
+      const list = readLocalDevices().filter(d => d.id !== DEVICE_ID);
+      list.push({ id: DEVICE_ID, name: name, t: Date.now(), by: adm.username });
+      writeLocalDevices(list);
+      adminPass.value = "";
+      deviceBtn.disabled = false;
+      deviceBtn.textContent = "Autorizar este equipo";
+      start();
+    } catch (_) {
+      handleFail(deviceBtn, "Autorizar este equipo", "No se pudo verificar. Intenta de nuevo.");
+    }
+  });
+
+  /* ---------- Panel de administrador: equipos autorizados ---------- */
+  const advThis = $("advThis");
+  const advThisState = $("advThisState");
+  const advFileList = $("advFileList");
+  const advLocalList = $("advLocalList");
+  const advLog = $("advLog");
+  const advRevoke = $("advRevoke");
+  const advId = $("advId");
+  const advName = $("advName");
+  const advGen = $("advGen");
+  const advSnippet = $("advSnippet");
+  const advCopy = $("advCopy");
+  const advMsg = $("advMsg");
+
+  function fillList(ul, items, emptyText) {
+    ul.textContent = "";
+    if (!items.length) {
+      const li = document.createElement("li");
+      li.className = "adv-empty";
+      li.textContent = emptyText;
+      ul.appendChild(li);
+      return;
+    }
+    items.forEach(function (it) {
+      const li = document.createElement("li");
+      const a = document.createElement("span");
+      a.textContent = it[0];
+      const b = document.createElement("small");
+      b.textContent = it[1];
+      li.appendChild(a);
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+  function renderDlg() {
+    const inFile = AUTH_CONFIG.devices.find(d => d.id === DEVICE_ID);
+    const inLocal = readLocalDevices().find(d => d.id === DEVICE_ID);
+    advThis.textContent = DEVICE_ID;
+    advThisState.textContent = inFile
+      ? "Registrado en la lista permanente" + (inFile.name ? " · " + inFile.name : "")
+      : inLocal
+        ? "Autorizado solo en este navegador" + (inLocal.name ? " · " + inLocal.name : "")
+        : (AUTH_CONFIG.requireDevice ? "Sin autorización" : "Registro de equipos desactivado");
+    advRevoke.hidden = !inLocal;
+    fillList(
+      advFileList,
+      AUTH_CONFIG.devices.map(d => [d.name || "Sin nombre", d.id]),
+      "Aún no hay equipos en la lista permanente."
+    );
+    fillList(
+      advLocalList,
+      readLocalDevices().map(d => [d.name || "Sin nombre", d.id]),
+      "Ningún equipo autorizado en este navegador."
+    );
+    fillList(
+      advLog,
+      readLog().slice(0, 15).map(l => [
+        l.u + " · " + new Date(l.t).toLocaleString("es"),
+        l.d
+      ]),
+      "Sin accesos registrados."
+    );
+  }
+  function openDlg() {
+    renderDlg();
+    advMsg.textContent = "";
+    dlg.hidden = false;
+    $("advClose").focus();
+  }
+  function closeDlg() {
+    if (dlg) dlg.hidden = true;
+  }
+
+  devicesBtn.addEventListener("click", openDlg);
+  $("advClose").addEventListener("click", closeDlg);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !dlg.hidden) closeDlg();
+  });
+  $("advCopyThis").addEventListener("click", function () { copyText(DEVICE_ID, this); });
+
+  advRevoke.addEventListener("click", function () {
+    if (!confirm("¿Quitar la autorización de este navegador? Tendrás que autorizarlo de nuevo.")) return;
+    writeLocalDevices(readLocalDevices().filter(d => d.id !== DEVICE_ID));
+    if (!deviceAuthorized() || true) {
+      closeDlg();
+      lockApp();
+    }
+  });
+
+  advGen.addEventListener("click", function () {
+    const id = advId.value.trim().toUpperCase();
+    const name = advName.value.trim().slice(0, 40) || "Equipo";
+    if (!ID_RE.test(id)) {
+      advMsg.textContent = "El código debe verse así: PC-ABCD-EFGH-JKLM";
+      advSnippet.value = "";
+      return;
+    }
+    advMsg.textContent = "Pega esta línea dentro de devices: [ ... ] en AUTH_CONFIG y vuelve a subir el archivo.";
+    advSnippet.value = '{ id: ' + JSON.stringify(id) + ', name: ' + JSON.stringify(name) + ' },';
+  });
+  advCopy.addEventListener("click", function () {
+    if (advSnippet.value) copyText(advSnippet.value, advCopy);
   });
 
   if (logoutBtn) {
@@ -809,6 +1219,8 @@ body.auth-locked #protectedShell{display:none!important;visibility:hidden!import
       lockApp();
     });
   }
+
+  start();
 })();
 </script>
 <script data-vendor="jszip">
